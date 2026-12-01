@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Md Ruhan Sharif — Full-Stack &amp; AI Workflow Engineering for Agencies</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+          },
+          colors: {
+            obsidian: '#090d16',
+            slatecard: '#0f172a',
+            slateelevated: '#131c31',
+            edge: '#1e293b',
+            edgebright: '#334155',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Custom subtle scrollbar and focus styling for high-contrast dark UI */
+    body {
+      background-color: #090d16;
+      color: #f8fafc;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    }
+
+    ::selection {
+      background-color: rgba(56, 189, 248, 0.25);
+      color: #f8fafc;
+    }
+
+    /* Smooth tab panel entrance */
+    @keyframes panelFade {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .tab-panel-active {
+      animation: panelFade 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-slate-100 antialiased selection:bg-sky-500/30 selection:text-white">
+  <!-- Live region for accessible status announcements -->
+  <div id="live-status" class="sr-only" aria-live="polite"></div>
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 border-b border-edge bg-obsidian/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <a href="#top" class="flex items-center gap-3 rounded-lg py-1 pr-2 text-left transition hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-sky-400">
+        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-edgebright bg-slatecard font-mono text-sm font-bold text-sky-400">
+          RS
+        </span>
+        <div>
+          <span class="block text-sm font-semibold tracking-tight text-white">Md Ruhan Sharif</span>
+          <span class="block text-xs text-slate-400">Agency AI &amp; Full-Stack Builder</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden items-center gap-6 md:flex">
+        <a href="#scopeguard" class="text-sm font-medium text-slate-300 transition hover:text-white">ScopeGuard</a>
+        <a href="#ghostchase" class="text-sm font-medium text-slate-300 transition hover:text-white">GhostChase</a>
+        <a href="#audit" class="text-sm font-medium text-slate-300 transition hover:text-white">3-Day Audit</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a
+          href="#audit"
+          class="inline-flex items-center justify-center rounded-lg border border-sky-400/40 bg-sky-500 px-3.5 py-2 text-xs font-semibold text-slate-950 shadow-sm transition hover:bg-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:ring-offset-2 focus:ring-offset-obsidian sm:px-4 sm:text-sm"
+        >
+          Claim Free Audit
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="border-b border-edge bg-obsidian">
+      <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
+          <div class="lg:col-span-7">
+            <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-edgebright bg-slatecard px-3.5 py-1.5 text-xs font-medium text-sky-300">
+              <span class="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
+              <span>5 Free 3-Day Beta Audit Slots Open for Agencies</span>
+            </div>
+
+            <h1 class="text-3xl font-bold tracking-tight text-white sm:text-5xl sm:leading-[1.12]">
+              Full-stack &amp; AI workflow engineering that stops agency scope creep before kickoff.
+            </h1>
+
+            <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+              I’m <strong class="font-semibold text-white">Md Ruhan Sharif</strong>. I build practical software for agencies, studios, and consultants—starting with <strong class="font-semibold text-white">ScopeGuard</strong> (turning raw discovery notes into structured SOWs, exclusions, Phase 2 add-ons, and tiered pricing) and <strong class="font-semibold text-white">GhostChase</strong> (AI B2B deal follow-ups).
+            </p>
+
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <a
+                href="#scopeguard"
+                class="inline-flex items-center justify-center rounded-lg bg-sky-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:ring-offset-2 focus:ring-offset-obsidian"
+              >
+                Inspect ScopeGuard Case Study
+              </a>
+              <a
+                href="#audit"
+                class="inline-flex items-center justify-center rounded-lg border border-edgebright bg-slatecard px-5 py-3 text-sm font-semibold text-white transition hover:border-slate-500 hover:bg-slateelevated focus:outline-none focus:ring-2 focus:ring-sky-400 focus:ring-offset-2 focus:ring-offset-obsidian"
+              >
+                Request 3-Day Free Audit
+              </a>
+            </div>
+
+            <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-edge pt-6 text-xs text-slate-400 sm:text-sm">
+              <span><strong class="font-semibold text-slate-200">Core Stack:</strong> React, TypeScript, Node/Express, Python, Supabase, Gemini API</span>
+              <span><strong class="font-semibold text-slate-200">Turnaround:</strong> 72-Hour Beta SOW Audit</span>
+            </div>
+          </div>
+
+          <!-- Hero Right Summary Card -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl border border-edge bg-slatecard p-6 shadow-xl">
+              <div class="flex items-center justify-between border-b border-edge pb-4">
+                <div>
+                  <p class="font-mono text-xs uppercase tracking-wider text-sky-400">Proof Asset #01</p>
+                  <h2 class="mt-1 text-lg font-semibold text-white">Chattogram Capital Advisory</h2>
+                </div>
+                <span class="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-mono text-xs font-medium text-emerald-300">
+                  USD · 4-Wk SOW
+                </span>
+              </div>
+
+              <div class="mt-4 space-y-3 text-sm">
+                <div class="rounded-xl border border-edge bg-obsidian p-3.5">
+                  <p class="font-mono text-[11px] uppercase tracking-wider text-slate-400">Raw Input (241 Chars)</p>
+                  <p class="mt-1.5 leading-relaxed text-slate-200">
+                    “Hey, we need a new Shopify store redesign by next month, plus migrating our 400 products. Also, if you could throw in custom Klaviyo email flows and maybe a quick loyalty points setup as a bonus, that would be huge. Budget is around $4.5k.”
+                  </p>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2.5 pt-1 text-center">
+                  <div class="rounded-xl border border-edge bg-slateelevated p-3">
+                    <span class="block font-mono text-[11px] text-slate-400">Essential</span>
+                    <span class="mt-1 block text-base font-bold text-white">$6,000</span>
+                  </div>
+                  <div class="rounded-xl border border-sky-500/40 bg-sky-500/10 p-3">
+                    <span class="block font-mono text-[11px] text-sky-300">Recommended</span>
+                    <span class="mt-1 block text-base font-bold text-white">$7,500</span>
+                  </div>
+                  <div class="rounded-xl border border-edge bg-slateelevated p-3">
+                    <span class="block font-mono text-[11px] text-slate-400">Priority+</span>
+                    <span class="mt-1 block text-base font-bold text-white">$10,100</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-5 flex items-center justify-between border-t border-edge pt-4 text-xs text-slate-400">
+                <span>1 scope-creep signal caught &amp; split</span>
+                <a href="#scopeguard" class="font-semibold text-sky-400 hover:text-sky-300">
+                  Explore full breakdown →
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ScopeGuard Featured Case Study Section -->
+    <section id="scopeguard" class="border-b border-edge bg-obsidian py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col justify-between gap-4 border-b border-edge pb-8 md:flex-row md:items-end">
+          <div>
+            <p class="font-mono text-xs font-semibold uppercase tracking-widest text-sky-400">
+              Featured Product · ScopeGuard
+            </p>
+            <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-4xl">
+              From 241-character client note to scope-creep-proof SOW.
+            </h2>
+            <p class="mt-3 max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base">
+              Agencies lose profit margin when vague discovery calls and casual “quick bonus” requests get absorbed into fixed builds. Explore how ScopeGuard structures the <strong class="font-semibold text-white">Chattogram Capital Advisory</strong> Shopify redesign + 400-SKU migration case study across four operational views.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Tab Bar -->
+        <div class="mt-8" role="tablist" aria-label="ScopeGuard Case Study Breakdown Tabs">
+          <div class="flex flex-wrap gap-2 rounded-xl border border-edge bg-slatecard p-2">
+            <button
+              type="button"
+              role="tab"
+              id="tab-milestones"
+              aria-selected="true"
+              aria-controls="panel-milestones"
+              data-tab="milestones"
+              class="sg-tab flex-1 min-w-[140px] rounded-lg border border-sky-400/50 bg-sky-500 px-4 py-2.5 text-left text-xs font-semibold text-slate-950 transition focus:outline-none focus:ring-2 focus:ring-sky-400 sm:flex-initial sm:text-center sm:text-sm"
+            >
+              1. 4-Week Milestones
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-exclusions"
+              aria-selected="false"
+              aria-controls="panel-exclusions"
+              data-tab="exclusions"
+              class="sg-tab flex-1 min-w-[140px] rounded-lg border border-transparent bg-transparent px-4 py-2.5 text-left text-xs font-semibold text-slate-300 transition hover:bg-slateelevated hover:text-white focus:outline-none focus:ring-2 focus:ring-sky-400 sm:flex-initial sm:text-center sm:text-sm"
+            >
+              2. Out of Scope &amp; Change Orders
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-addons"
+              aria-selected="false"
+              aria-controls="panel-addons"
+              data-tab="addons"
+              class="sg-tab flex-1 min-w-[140px] rounded-lg border border-transparent bg-transparent px-4 py-2.5 text-left text-xs font-semibold text-slate-300 transition hover:bg-slateelevated hover:text-white focus:outline-none focus:ring-2 focus:ring-sky-400 sm:flex-initial sm:text-center sm:text-sm"
+            >
+              3. Phase 2 Add-Ons
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-pricing"
+              aria-selected="false"
+              aria-controls="panel-pricing"
+              data-tab="pricing"
+              class="sg-tab flex-1 min-w-[140px] rounded-lg border border-transparent bg-transparent px-4 py-2.5 text-left text-xs font-semibold text-slate-300 transition hover:bg-slateelevated hover:text-white focus:outline-none focus:ring-2 focus:ring-sky-400 sm:flex-initial sm:text-center sm:text-sm"
+            >
+              4. Pricing Tiers ($6k–$10.1k)
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab Panels Container -->
+        <div class="mt-6">
+          <!-- Panel 1: 4-Week Milestones (Weeks 1, 3, 4) -->
+          <div
+            id="panel-milestones"
+            role="tabpanel"
+            aria-labelledby="tab-milestones"
+            data-panel="milestones"
+            class="sg-panel tab-panel-active rounded-2xl border border-edge bg-slatecard p-6 sm:p-8"
+          >
+            <div class="flex flex-col justify-between gap-2 border-b border-edge pb-5 sm:flex-row sm:items-center">
+              <div>
+                <span class="font-mono text-xs uppercase tracking-wider text-sky-400">Section 02 · Deliverables &amp; Schedule</span>
+                <h3 class="mt-1 text-xl font-bold text-white">4-Week Execution Cadence (Weeks 1, 3 &amp; 4)</h3>
+              </div>
+              <span class="self-start rounded-md border border-edgebright bg-obsidian px-3 py-1 font-mono text-xs text-slate-300 sm:self-auto">
+                Client: Chattogram Capital Advisory
+              </span>
+            </div>
+
+            <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
+              <!-- Week 1 -->
+              <div class="flex flex-col justify-between rounded-xl border border-edge bg-obsidian p-5">
+                <div>
+                  <div class="flex items-center justify-between">
+                    <span class="rounded-md border border-sky-500/30 bg-sky-500/10 px-2.5 py-1 font-mono text-xs font-semibold text-sky-300">
+                      Week 1
+                    </span>
+                    <span class="font-mono text-xs text-slate-400">Alignment &amp; Setup</span>
+                  </div>
+                  <h4 class="mt-4 text-base font-semibold text-white">Scope Alignment, Architecture &amp; Technical Setup</h4>
+                  <p class="mt-2 text-sm leading-relaxed text-slate-300">
+                    Confirm core storefront scope, architecture/workflows, milestone dates, and clean 400-SKU migration checklist with Chattogram Capital Advisory.
+                  </p>
+                </div>
+                <div class="mt-4 border-t border-edge pt-3 font-mono text-xs text-slate-400">
+                  Gate: Written scope &amp; asset sign-off
+                </div>
+              </div>
+
+              <!-- Week 3 -->
+              <div class="flex flex-col justify-between rounded-xl border border-edge bg-obsidian p-5">
+                <div>
+                  <div class="flex items-center justify-between">
+                    <span class="rounded-md border border-sky-500/30 bg-sky-500/10 px-2.5 py-1 font-mono text-xs font-semibold text-sky-300">
+                      Week 3
+                    </span>
+                    <span class="font-mono text-xs text-slate-400">Core Build</span>
+                  </div>
+                  <h4 class="mt-4 text-base font-semibold text-white">Core Build &amp; Feature Implementation</h4>
+                  <p class="mt-2 text-sm leading-relaxed text-slate-300">
+                    Implement Shopify theme redesign, primary requested storefront features, core workflows, and approved catalog/integration setup.
+                  </p>
+                </div>
+                <div class="mt-4 border-t border-edge pt-3 font-mono text-xs text-slate-400">
+                  Gate: Staging build &amp; feature review
+                </div>
+              </div>
+
+              <!-- Week 4 -->
+              <div class="flex flex-col justify-between rounded-xl border border-edge bg-obsidian p-5">
+                <div>
+                  <div class="flex items-center justify-between">
+                    <span class="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-mono text-xs font-semibold text-emerald-300">
+                      Week 4
+                    </span>
+                    <span class="font-mono text-xs text-slate-400">QA &amp; Handover</span>
+                  </div>
+                  <h4 class="mt-4 text-base font-semibold text-white">QA, Asset Integration &amp; Launch Handover</h4>
+                  <p class="mt-2 text-sm leading-relaxed text-slate-300">
+                    Complete end-to-end QA, integrate approved client assets and credentials, verify checkout/order flows, and execute launch handover.
+                  </p>
+                </div>
+                <div class="mt-4 border-t border-edge pt-3 font-mono text-xs text-slate-400">
+                  Gate: Final UAT sign-off &amp; launch
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Out of Scope & Change Orders -->
+          <div
+            id="panel-exclusions"
+            role="tabpanel"
+            aria-labelledby="tab-exclusions"
+            data-panel="exclusions"
+            class="sg-panel hidden rounded-2xl border border-edge bg-slatecard p-6 sm:p-8"
+          >
+            <div class="flex flex-col justify-between gap-2 border-b border-edge pb-5 sm:flex-row sm:items-center">
+              <div>
+                <span class="font-mono text-xs uppercase tracking-wider text-amber-400">Section 03 · Scope Creep Protection</span>
+                <h3 class="mt-1 text-xl font-bold text-white">Explicit Out-of-Scope Items &amp; Change Order Rules</h3>
+              </div>
+              <span class="self-start rounded-md border border-amber-500/30 bg-amber-500/10 px-3 py-1 font-mono text-xs text-amber-300 sm:self-auto">
+                Written Change Order Required
+              </span>
+            </div>
+
+            <p class="mt-5 text-sm leading-relaxed text-slate-300">
+              In the raw note, the client asked for a Shopify redesign + 400 product migrations around a ~$4.5k anchor, then added <span class="font-mono text-amber-300">“if you could throw in custom Klaviyo email flows and maybe a quick loyalty points setup as a bonus, that would be huge.”</span> ScopeGuard isolates casual bonus requests and external boundaries before work starts:
+            </p>
+
+            <ul class="mt-5 space-y-3 text-sm text-slate-200">
+              <li class="flex items-start gap-3 rounded-xl border border-edge bg-obsidian p-4">
+                <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded bg-amber-500/20 font-mono text-xs font-bold text-amber-300">!</span>
+                <div>
+                  <strong class="font-semibold text-white">Unpaid / Bonus Feature Requests (Change Order):</strong>
+                  <span class="text-slate-300"> Custom Klaviyo email flows and “quick” loyalty points setup requested as free bonuses are excluded from base build scope and require a written Change Order.</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3 rounded-xl border border-edge bg-obsidian p-4">
+                <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded bg-amber-500/20 font-mono text-xs font-bold text-amber-300">!</span>
+                <div>
+                  <strong class="font-semibold text-white">Post-Launch Merchandising &amp; Campaigns:</strong>
+                  <span class="text-slate-300"> Ongoing post-launch merchandising, seasonal campaign builds, or paid ad management unless covered under a separate retainer.</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3 rounded-xl border border-edge bg-obsidian p-4">
+                <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded bg-amber-500/20 font-mono text-xs font-bold text-amber-300">!</span>
+                <div>
+                  <strong class="font-semibold text-white">Third-Party Costs &amp; External ERPs:</strong>
+                  <span class="text-slate-300"> Third-party app subscriptions, payment processor fees, shipping carrier rates, ad spend, and custom ERP, inventory warehouse, or multi-marketplace integrations outside launch scope.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Panel 3: Phase 2 Add-Ons -->
+          <div
+            id="panel-addons"
+            role="tabpanel"
+            aria-labelledby="tab-addons"
+            data-panel="addons"
+            class="sg-panel hidden rounded-2xl border border-edge bg-slatecard p-6 sm:p-8"
+          >
+            <div class="flex flex-col justify-between gap-2 border-b border-edge pb-5 sm:flex-row sm:items-center">
+              <div>
+                <span class="font-mono text-xs uppercase tracking-wider text-sky-400">Section 04 · Expansion Revenue</span>
+                <h3 class="mt-1 text-xl font-bold text-white">Phase 2 / Paid Add-Ons (Quoted Separately)</h3>
+              </div>
+              <span class="self-start rounded-md border border-sky-500/30 bg-sky-500/10 px-3 py-1 font-mono text-xs text-sky-300 sm:self-auto">
+                No Unbilled “Quick Extras”
+              </span>
+            </div>
+
+            <p class="mt-5 text-sm leading-relaxed text-slate-300">
+              Instead of saying “no” abruptly or giving away high-effort work for free, ScopeGuard packages expansion items into clean Phase 2 proposals once core launch milestones are locked:
+            </p>
+
+            <div class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
+              <div class="rounded-xl border border-edge bg-obsidian p-5">
+                <span class="font-mono text-xs uppercase tracking-wider text-sky-400">Phase 2 Track A · Retention &amp; Loyalty</span>
+                <h4 class="mt-2 text-base font-semibold text-white">Automated Lifecycle Flows &amp; Loyalty Mechanics</h4>
+                <p class="mt-2 text-sm leading-relaxed text-slate-300">
+                  Scoped as a dedicated post-launch add-on—covering lifecycle email automation sequences, loyalty point rules, and post-purchase retention testing after storefront launch.
+                </p>
+              </div>
+
+              <div class="rounded-xl border border-edge bg-obsidian p-5">
+                <span class="font-mono text-xs uppercase tracking-wider text-sky-400">Phase 2 Track B · Catalog &amp; Storefront Expansion</span>
+                <h4 class="mt-2 text-base font-semibold text-white">Segmented Migration &amp; Expansion Rollouts</h4>
+                <p class="mt-2 text-sm leading-relaxed text-slate-300">
+                  Separates additional storefront templates, extra SKU batches beyond the baseline migration package, and deeper operational integrations into clear paid milestones.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 4: Commercial Pricing Tiers ($6,000 / $7,500 / $10,100) -->
+          <div
+            id="panel-pricing"
+            role="tabpanel"
+            aria-labelledby="tab-pricing"
+            data-panel="pricing"
+            class="sg-panel hidden rounded-2xl border border-edge bg-slatecard p-6 sm:p-8"
+          >
+            <div class="flex flex-col justify-between gap-2 border-b border-edge pb-5 sm:flex-row sm:items-center">
+              <div>
+                <span class="font-mono text-xs uppercase tracking-wider text-sky-400">Section 06 · Commercial Pricing Tiers</span>
+                <h3 class="mt-1 text-xl font-bold text-white">Structured USD Investment Options</h3>
+              </div>
+              <span class="self-start rounded-md border border-edgebright bg-obsidian px-3 py-1 font-mono text-xs text-slate-300 sm:self-auto">
+                Editable Inline in ScopeGuard
+              </span>
+            </div>
+
+            <div class="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-3">
+              <!-- Tier 1: Essential Scope -->
+              <div class="flex flex-col justify-between rounded-xl border border-edge bg-obsidian p-6">
+                <div>
+                  <span class="font-mono text-xs uppercase tracking-wider text-slate-400">Option 01</span>
+                  <h4 class="mt-1 text-lg font-bold text-white">Essential Scope</h4>
+                  <p class="mt-2 font-mono text-2xl font-bold text-white">$6,000</p>
+                  <p class="mt-3 text-sm leading-relaxed text-slate-300">
+                    Core deliverables and launch essentials with strict scope guardrails.
+                  </p>
+                  <ul class="mt-4 space-y-2 border-t border-edge pt-4 text-xs text-slate-200 sm:text-sm">
+                    <li class="flex items-center gap-2"><span class="text-sky-400">✓</span> Week 1 scope &amp; structure sign-off</li>
+                    <li class="flex items-center gap-2"><span class="text-sky-400">✓</span> Core build &amp; responsive polish</li>
+                    <li class="flex items-center gap-2"><span class="text-sky-400">✓</span> Launch checklist &amp; handover</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Tier 2: Recommended Launch -->
+              <div class="flex flex-col justify-between rounded-xl border-2 border-sky-400 bg-slateelevated p-6">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-xs uppercase tracking-wider text-sky-300">Recommended Option</span>
+                    <span class="rounded bg-sky-500/20 px-2 py-0.5 font-mono text-[11px] font-semibold text-sky-300">
+                      Most Balanced
+                    </span>
+                  </div>
+                  <h4 class="mt-1 text-lg font-bold text-white">Recommended Launch</h4>
+                  <p class="mt-2 font-mono text-2xl font-bold text-white">$7,500</p>
+                  <p class="mt-3 text-sm leading-relaxed text-slate-300">
+                    Balanced core delivery with structured review rounds and clean handover.
+                  </p>
+                  <ul class="mt-4 space-y-2 border-t border-edge pt-4 text-xs text-slate-100 sm:text-sm">
+                    <li class="flex items-center gap-2"><span class="text-sky-400">✓</span> Everything in Essential Scope</li>
+                    <li class="flex items-center gap-2"><span class="text-sky-400">✓</span> Expanded implementation &amp; asset integration</li>
+                    <li class="flex items-center gap-2"><span class="text-sky-400">✓</span> Two structured revision rounds + QA sign-off</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Tier 3: Priority & Expansion Ready -->
+              <div class="flex flex-col justify-between rounded-xl border border-edge bg-obsidian p-6">
+                <div>
+                  <span class="font-mono text-xs uppercase tracking-wider text-slate-400">Option 03</span>
+                  <h4 class="mt-1 text-lg font-bold text-white">Priority &amp; Expansion Ready</h4>
+                  <p class="mt-2 font-mono text-2xl font-bold text-white">$10,100</p>
+                  <p class="mt-3 text-sm leading-relaxed text-slate-300">
+                    Higher-touch rollout with extra polish and Phase 2 scoping roadmap.
+                  </p>
+                  <ul class="mt-4 space-y-2 border-t border-edge pt-4 text-xs text-slate-200 sm:text-sm">
+                    <li class="flex items-center gap-2"><span class="text-sky-400">✓</span> Everything in Recommended Launch</li>
+                    <li class="flex items-center gap-2"><span class="text-sky-400">✓</span> Priority milestone turnaround</li>
+                    <li class="flex items-center gap-2"><span class="text-sky-400">✓</span> Written Phase 2 add-on estimate breakdown</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GhostChase & Engineering Capabilities Section -->
+    <section id="ghostchase" class="border-b border-edge bg-obsidian py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+          <div class="lg:col-span-5">
+            <p class="font-mono text-xs font-semibold uppercase tracking-widest text-sky-400">
+              Second Shipped Tool · GhostChase
+            </p>
+            <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              AI-assisted B2B deal follow-ups so warm leads don’t go cold.
+            </h2>
+            <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+              Closing agency and consulting retainers isn’t just scoping—it’s keeping momentum after proposals and discovery calls. I built <strong class="font-semibold text-white">GhostChase</strong> to help B2B teams track stalled conversations and draft timely, context-aware follow-ups without manual spreadsheet chasing.
+            </p>
+
+            <div class="mt-6 rounded-xl border border-edge bg-slatecard p-4">
+              <p class="font-mono text-xs uppercase tracking-wider text-slate-400">Architecture &amp; Stack</p>
+              <div class="mt-3 flex flex-wrap gap-2">
+                <span class="rounded-md border border-edgebright bg-obsidian px-2.5 py-1 font-mono text-xs text-slate-200">React</span>
+                <span class="rounded-md border border-edgebright bg-obsidian px-2.5 py-1 font-mono text-xs text-slate-200">Express</span>
+                <span class="rounded-md border border-edgebright bg-obsidian px-2.5 py-1 font-mono text-xs text-slate-200">Supabase</span>
+                <span class="rounded-md border border-edgebright bg-obsidian px-2.5 py-1 font-mono text-xs text-slate-200">Gemini API</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
+            <div class="rounded-xl border border-edge bg-slatecard p-5">
+              <p class="font-mono text-xs text-sky-400">01 / Deal Context Memory</p>
+              <h3 class="mt-2 text-base font-semibold text-white">Persistent Thread State</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-300">
+                Stores deal stage, last touchpoint, and open objections in Supabase so every follow-up references real context rather than generic reminders.
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-edge bg-slatecard p-5">
+              <p class="font-mono text-xs text-sky-400">02 / Gemini-Powered Drafting</p>
+              <h3 class="mt-2 text-base font-semibold text-white">Targeted Next-Step Nudges</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-300">
+                Uses Gemini API via an Express backend to generate concise follow-ups tailored to proposal review, scope questions, or kickoff scheduling.
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-edge bg-slatecard p-5">
+              <p class="font-mono text-xs text-sky-400">03 / Pre-Kickoff to Post-Proposal</p>
+              <h3 class="mt-2 text-base font-semibold text-white">Pairs Naturally with ScopeGuard</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-300">
+                ScopeGuard locks clean SOW boundaries and pricing tiers; GhostChase keeps active B2B prospects moving forward until signature.
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-edge bg-slatecard p-5">
+              <p class="font-mono text-xs text-sky-400">04 / Custom Agency Workflows</p>
+              <h3 class="mt-2 text-base font-semibold text-white">Bespoke Internal Tooling</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-300">
+                Available for selective custom workflow builds and beta partnerships with agencies looking to automate repetitive ops bottlenecks.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Day Free Beta Audit Section -->
+    <section id="audit" class="bg-obsidian py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="rounded-2xl border border-edge bg-slatecard p-6 sm:p-10">
+          <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+            <!-- Left: How the 3-Day Audit Works -->
+            <div class="lg:col-span-5">
+              <p class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">
+                3-Day Free Beta Audit · 5 Slots
+              </p>
+              <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                Send one rough discovery note. Get a structured SOW + trap breakdown in 72 hours.
+              </h2>
+              <p class="mt-4 text-sm leading-relaxed text-slate-300">
+                Designed for agency owners, studio founders, and fractional consultants. Free in exchange for honest beta feedback on what works and what to improve.
+              </p>
+
+              <ol class="mt-6 space-y-4 text-sm">
+                <li class="flex items-start gap-3">
+                  <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-sky-400/40 bg-sky-500/10 font-mono text-xs font-bold text-sky-300">
+                    1
+                  </span>
+                  <span class="text-slate-200"><strong class="text-white">Day 1:</strong> Paste an anonymized call note, client email, or draft SOW below.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-sky-400/40 bg-sky-500/10 font-mono text-xs font-bold text-sky-300">
+                    2
+                  </span>
+                  <span class="text-slate-200"><strong class="text-white">Day 2:</strong> I map milestones, flag scope-creep traps, and separate Phase 2 add-ons.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-sky-400/40 bg-sky-500/10 font-mono text-xs font-bold text-sky-300">
+                    3
+                  </span>
+                  <span class="text-slate-200"><strong class="text-white">Day 3:</strong> You receive your structured SOW &amp; tier breakdown + share quick feedback.</span>
+                </li>
+              </ol>
+            </div>
+
+            <!-- Right: Interactive Audit Request & Copy-Ready Brief -->
+            <div class="lg:col-span-7">
+              <form id="audit-form" class="space-y-4 rounded-xl border border-edge bg-obsidian p-5 sm:p-6">
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label for="founder-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                      Your Name / Agency
+                    </label>
+                    <input
+                      id="founder-name"
+                      name="founderName"
+                      type="text"
+                      required
+                      placeholder="e.g., Nadia Rahman — Northstar Studio"
+                      class="mt-1.5 w-full rounded-lg border border-edgebright bg-slatecard px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/30"
+                    />
+                  </div>
+                  <div>
+                    <label for="contact-channel" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                      Reply Email or Handle
+                    </label>
+                    <input
+                      id="contact-channel"
+                      name="contactChannel"
+                      type="text"
+                      required
+                      placeholder="name@agency.com or @handle"
+                      class="mt-1.5 w-full rounded-lg border border-edgebright bg-slatecard px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/30"
+                    />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label for="target-timeline" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                      Target Timeline
+                    </label>
+                    <select
+                      id="target-timeline"
+                      name="targetTimeline"
+                      class="mt-1.5 w-full rounded-lg border border-edgebright bg-slatecard px-3.5 py-2.5 text-sm text-white focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/30"
+                    >
+                      <option value="4-week build">4-Week Build</option>
+                      <option value="2-week sprint">2-Week Sprint</option>
+                      <option value="Monthly retainer">Monthly Retainer</option>
+                      <option value="Fixed scope / audit">Fixed Scope / SOW Review</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="budget-anchor" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                      Budget / Tier Anchor (USD)
+                    </label>
+                    <input
+                      id="budget-anchor"
+                      name="budgetAnchor"
+                      type="text"
+                      placeholder="e.g., ~$4.5k anchor or $6k–$10k tiers"
+                      class="mt-1.5 w-full rounded-lg border border-edgebright bg-slatecard px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/30"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="raw-note" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                    Anonymized Discovery Note / Client Email / Draft SOW
+                  </label>
+                  <textarea
+                    id="raw-note"
+                    name="rawNote"
+                    rows="4"
+                    required
+                    placeholder="Paste rough call notes, client requests, or bonus asks here (remove confidential client names if needed)..."
+                    class="mt-1.5 w-full rounded-lg border border-edgebright bg-slatecard px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/30"
+                  ></textarea>
+                </div>
+
+                <div class="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
+                  <div class="flex flex-wrap gap-2.5">
+                    <button
+                      type="submit"
+                      class="inline-flex items-center justify-center rounded-lg bg-sky-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:ring-offset-2 focus:ring-offset-obsidian"
+                    >
+                      Generate &amp; Prepare Audit Brief
+                    </button>
+                    <button
+                      type="button"
+                      id="copy-brief-btn"
+                      class="inline-flex items-center justify-center rounded-lg border border-edgebright bg-slatecard px-4 py-2.5 text-sm font-semibold text-white transition hover:border-slate-500 hover:bg-slateelevated focus:outline-none focus:ring-2 focus:ring-sky-400 focus:ring-offset-2 focus:ring-offset-obsidian"
+                    >
+                      Copy Brief to Clipboard
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Status / Generated Brief Output Box -->
+                <div id="audit-feedback" class="hidden rounded-xl border border-emerald-500/40 bg-emerald-950/30 p-4 text-sm text-emerald-200">
+                  <div class="flex items-center justify-between gap-2">
+                    <span id="audit-feedback-title" class="font-semibold text-emerald-300">Audit brief formatted</span>
+                    <span class="font-mono text-xs text-emerald-400">Ready to paste into DM, email, or Reddit</span>
+                  </div>
+                  <pre id="formatted-brief-preview" class="mt-3 whitespace-pre-wrap rounded-lg border border-edge bg-obsidian p-3 font-mono text-xs leading-relaxed text-slate-200"></pre>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Footer -->
+  <footer class="border-t border-edge bg-obsidian py-8">
+    <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 text-xs text-slate-400 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+      <div>
+        <span class="font-semibold text-slate-200">Md Ruhan Sharif</span> · ScopeGuard &amp; GhostChase · Dhaka, Bangladesh
+      </div>
+      <div class="flex flex-wrap items-center gap-5">
+        <a href="#scopeguard" class="transition hover:text-white">ScopeGuard</a>
+        <a href="#ghostchase" class="transition hover:text-white">GhostChase</a>
+        <a href="#audit" class="transition hover:text-white">3-Day Beta Audit</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const liveStatus = document.getElementById('live-status');
+
+      function announce(message) {
+        if (liveStatus) {
+          liveStatus.textContent = '';
+          requestAnimationFrame(() => {
+            liveStatus.textContent = message;
+          });
+        }
+      }
+
+      // Interactive Tabs for ScopeGuard Case Study
+      const tabs = Array.from(document.querySelectorAll('.sg-tab'));
+      const panels = Array.from(document.querySelectorAll('.sg-panel'));
+
+      function setActiveTab(targetKey) {
+        tabs.forEach((tab) => {
+          const isSelected = tab.dataset.tab === targetKey;
+          tab.setAttribute('aria-selected', String(isSelected));
+
+          if (isSelected) {
+            tab.classList.remove('border-transparent', 'bg-transparent', 'text-slate-300', 'hover:bg-slateelevated', 'hover:text-white');
+            tab.classList.add('border-sky-400/50', 'bg-sky-500', 'text-slate-950');
+          } else {
+            tab.classList.remove('border-sky-400/50', 'bg-sky-500', 'text-slate-950');
+            tab.classList.add('border-transparent', 'bg-transparent', 'text-slate-300', 'hover:bg-slateelevated', 'hover:text-white');
+          }
+        });
+
+        panels.forEach((panel) => {
+          const isMatch = panel.dataset.panel === targetKey;
+          if (isMatch) {
+            panel.classList.remove('hidden');
+            panel.classList.remove('tab-panel-active');
+            void panel.offsetWidth; // Trigger reflow for smooth transition
+            panel.classList.add('tab-panel-active');
+          } else {
+            panel.classList.add('hidden');
+            panel.classList.remove('tab-panel-active');
+          }
+        });
+
+        const activeTabEl = tabs.find((t) => t.dataset.tab === targetKey);
+        if (activeTabEl) {
+          announce('Showing ' + activeTabEl.textContent.trim());
+        }
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          setActiveTab(tab.dataset.tab);
+        });
+
+        tab.addEventListener('keydown', (event) => {
+          const currentIndex = tabs.indexOf(tab);
+          if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            const nextIndex = (currentIndex + 1) % tabs.length;
+            tabs[nextIndex].focus();
+            setActiveTab(tabs[nextIndex].dataset.tab);
+          } else if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            const prevIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+            tabs[prevIndex].focus();
+            setActiveTab(tabs[prevIndex].dataset.tab);
+          }
+        });
+      });
+
+      // 3-Day Free Beta Audit Form & Copy-Ready Brief Generator
+      const auditForm = document.getElementById('audit-form');
+      const copyBtn = document.getElementById('copy-brief-btn');
+      const feedbackBox = document.getElementById('audit-feedback');
+      const feedbackTitle = document.getElementById('audit-feedback-title');
+      const previewEl = document.getElementById('formatted-brief-preview');
+
+      function buildAuditBrief() {
+        const nameInput = document.getElementById('founder-name');
+        const contactInput = document.getElementById('contact-channel');
+        const timelineSelect = document.getElementById('target-timeline');
+        const budgetInput = document.getElementById('budget-anchor');
+        const noteInput = document.getElementById('raw-note');
+
+        const founder = (nameInput.value || '').trim() || 'Agency / Studio Founder';
+        const contact = (contactInput.value || '').trim() || 'Not specified';
+        const timeline = (timelineSelect.value || '').trim() || '4-Week Build';
+        const budget = (budgetInput.value || '').trim() || 'To be structured into tiers';
+        const note = (noteInput.value || '').trim() || 'Paste rough client note or draft SOW here.';
+
+        return [
+          '3-DAY FREE BETA AUDIT REQUEST — SCOPEGUARD',
+          '----------------------------------------',
+          `From: ${founder}`,
+          `Reply To: ${contact}`,
+          `Timeline: ${timeline}`,
+          `Budget / Tier Anchor: ${budget}`,
+          '',
+          'Anonymized Discovery Note / Draft Scope:',
+          `“${note}”`,
+          '',
+          'Requested Output: Structured SOW milestones, out-of-scope / change-order flags, Phase 2 add-ons, and tiered pricing options within 72 hours.'
+        ].join('\n');
+      }
+
+      function copyTextFallback(text) {
+        try {
+          const tempArea = document.createElement('textarea');
+          tempArea.value = text;
+          tempArea.setAttribute('readonly', '');
+          tempArea.style.position = 'fixed';
+          tempArea.style.left = '-9999px';
+          document.body.appendChild(tempArea);
+          tempArea.select();
+          const copied = document.execCommand('copy');
+          document.body.removeChild(tempArea);
+          return copied;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      if (auditForm) {
+        auditForm.addEventListener('submit', (event) => {
+          event.preventDefault();
+          const brief = buildAuditBrief();
+          previewEl.textContent = brief;
+          feedbackTitle.textContent = 'Audit brief formatted — ready to send or copy';
+          feedbackBox.classList.remove('hidden');
+          announce('3-day beta audit brief formatted below.');
+        });
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          const brief = buildAuditBrief();
+          previewEl.textContent = brief;
+          feedbackBox.classList.remove('hidden');
+
+          const success = copyTextFallback(brief);
+          if (success) {
+            feedbackTitle.textContent = 'Copied audit brief to clipboard';
+            announce('Audit brief copied to clipboard.');
+          } else {
+            feedbackTitle.textContent = 'Brief ready below — select and copy manually';
+            announce('Audit brief ready below.');
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
