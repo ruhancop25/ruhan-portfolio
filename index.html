@@ -840,12 +840,9 @@
 
       async function saveToSupabase(values, brief) {
         const payload = {
-          founder_name: values.founder,
-          contact_channel: values.contact,
-          target_timeline: values.timeline,
-          budget_anchor: values.budget,
-          raw_note: values.note,
-          formatted_brief: brief,
+          name: values.founder,
+          email: values.contact,
+          note: brief,
           source: 'portfolio_audit'
         };
 
@@ -937,5 +934,6 @@
   </script>
 </body>
 </html>
+
 
 
