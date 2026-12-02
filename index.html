@@ -675,9 +675,10 @@
                   <div class="flex flex-wrap gap-2.5">
                     <button
                       type="submit"
-                      class="inline-flex items-center justify-center rounded-lg bg-sky-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:ring-offset-2 focus:ring-offset-obsidian"
+                      id="submit-audit-btn"
+                      class="inline-flex items-center justify-center rounded-lg bg-sky-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:ring-offset-2 focus:ring-offset-obsidian disabled:cursor-not-allowed disabled:opacity-60"
                     >
-                      Generate &amp; Prepare Audit Brief
+                      Submit Audit &amp; Save to Queue
                     </button>
                     <button
                       type="button"
@@ -693,7 +694,7 @@
                 <div id="audit-feedback" class="hidden rounded-xl border border-emerald-500/40 bg-emerald-950/30 p-4 text-sm text-emerald-200">
                   <div class="flex items-center justify-between gap-2">
                     <span id="audit-feedback-title" class="font-semibold text-emerald-300">Audit brief formatted</span>
-                    <span class="font-mono text-xs text-emerald-400">Ready to paste into DM, email, or Reddit</span>
+                    <span id="audit-feedback-badge" class="font-mono text-xs text-emerald-400">Saved to Supabase</span>
                   </div>
                   <pre id="formatted-brief-preview" class="mt-3 whitespace-pre-wrap rounded-lg border border-edge bg-obsidian p-3 font-mono text-xs leading-relaxed text-slate-200"></pre>
                 </div>
@@ -722,6 +723,10 @@
   <script>
     (function () {
       'use strict';
+
+      const SUPABASE_URL = 'https://uxaidrqirseeskfuhnbh.supabase.co';
+      const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_a_xjXfGwU8KoNZyhLBEw2A_EKkLBbtN';
+      const SUPABASE_TABLE = 'feedback_entries';
 
       const liveStatus = document.getElementById('live-status');
 
@@ -792,39 +797,73 @@
         });
       });
 
-      // 3-Day Free Beta Audit Form & Copy-Ready Brief Generator
+      // 3-Day Free Beta Audit Form + Supabase Insert + Copy-Ready Brief Generator
       const auditForm = document.getElementById('audit-form');
+      const submitBtn = document.getElementById('submit-audit-btn');
       const copyBtn = document.getElementById('copy-brief-btn');
       const feedbackBox = document.getElementById('audit-feedback');
       const feedbackTitle = document.getElementById('audit-feedback-title');
+      const feedbackBadge = document.getElementById('audit-feedback-badge');
       const previewEl = document.getElementById('formatted-brief-preview');
 
-      function buildAuditBrief() {
+      function getFormValues() {
         const nameInput = document.getElementById('founder-name');
         const contactInput = document.getElementById('contact-channel');
         const timelineSelect = document.getElementById('target-timeline');
         const budgetInput = document.getElementById('budget-anchor');
         const noteInput = document.getElementById('raw-note');
 
-        const founder = (nameInput.value || '').trim() || 'Agency / Studio Founder';
-        const contact = (contactInput.value || '').trim() || 'Not specified';
-        const timeline = (timelineSelect.value || '').trim() || '4-Week Build';
-        const budget = (budgetInput.value || '').trim() || 'To be structured into tiers';
-        const note = (noteInput.value || '').trim() || 'Paste rough client note or draft SOW here.';
+        return {
+          founder: (nameInput.value || '').trim() || 'Agency / Studio Founder',
+          contact: (contactInput.value || '').trim() || 'Not specified',
+          timeline: (timelineSelect.value || '').trim() || '4-Week Build',
+          budget: (budgetInput.value || '').trim() || 'To be structured into tiers',
+          note: (noteInput.value || '').trim() || 'Paste rough client note or draft SOW here.',
+        };
+      }
 
+      function buildAuditBrief(values) {
         return [
           '3-DAY FREE BETA AUDIT REQUEST — SCOPEGUARD',
           '----------------------------------------',
-          `From: ${founder}`,
-          `Reply To: ${contact}`,
-          `Timeline: ${timeline}`,
-          `Budget / Tier Anchor: ${budget}`,
+          `From: ${values.founder}`,
+          `Reply To: ${values.contact}`,
+          `Timeline: ${values.timeline}`,
+          `Budget / Tier Anchor: ${values.budget}`,
           '',
           'Anonymized Discovery Note / Draft Scope:',
-          `“${note}”`,
+          `“${values.note}”`,
           '',
           'Requested Output: Structured SOW milestones, out-of-scope / change-order flags, Phase 2 add-ons, and tiered pricing options within 72 hours.'
         ].join('\n');
+      }
+
+      async function saveToSupabase(values, brief) {
+        const payload = {
+          founder_name: values.founder,
+          contact_channel: values.contact,
+          target_timeline: values.timeline,
+          budget_anchor: values.budget,
+          raw_note: values.note,
+          formatted_brief: brief,
+          source: 'portfolio_audit'
+        };
+
+        const response = await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_PUBLISHABLE_KEY,
+            'Authorization': `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+            'Prefer': 'return=minimal'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) {
+          const errorText = await response.text().catch(() => '');
+          throw new Error(`Supabase insert failed (${response.status})${errorText ? `: ${errorText}` : ''}`);
+        }
       }
 
       function copyTextFallback(text) {
@@ -845,28 +884,51 @@
       }
 
       if (auditForm) {
-        auditForm.addEventListener('submit', (event) => {
+        auditForm.addEventListener('submit', async (event) => {
           event.preventDefault();
-          const brief = buildAuditBrief();
+          const values = getFormValues();
+          const brief = buildAuditBrief(values);
+
           previewEl.textContent = brief;
-          feedbackTitle.textContent = 'Audit brief formatted — ready to send or copy';
           feedbackBox.classList.remove('hidden');
-          announce('3-day beta audit brief formatted below.');
+
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Saving to Supabase...';
+          }
+
+          try {
+            await saveToSupabase(values, brief);
+            feedbackTitle.textContent = 'Submitted & saved to your freelancer feedback queue';
+            feedbackBadge.textContent = 'Supabase synced';
+            announce('Audit request submitted and saved to Supabase.');
+          } catch (err) {
+            feedbackTitle.textContent = 'Brief formatted below — Supabase save hit an error';
+            feedbackBadge.textContent = err.message || 'Check table / RLS';
+            announce('Error saving audit brief to Supabase. You can still copy the brief below.');
+          } finally {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = 'Submit Audit & Save to Queue';
+            }
+          }
         });
       }
 
       if (copyBtn) {
         copyBtn.addEventListener('click', () => {
-          const brief = buildAuditBrief();
+          const brief = buildAuditBrief(getFormValues());
           previewEl.textContent = brief;
           feedbackBox.classList.remove('hidden');
 
           const success = copyTextFallback(brief);
           if (success) {
             feedbackTitle.textContent = 'Copied audit brief to clipboard';
+            feedbackBadge.textContent = 'Copied';
             announce('Audit brief copied to clipboard.');
           } else {
             feedbackTitle.textContent = 'Brief ready below — select and copy manually';
+            feedbackBadge.textContent = 'Ready to copy';
             announce('Audit brief ready below.');
           }
         });
@@ -875,3 +937,5 @@
   </script>
 </body>
 </html>
+
+
